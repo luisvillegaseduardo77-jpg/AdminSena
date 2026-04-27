@@ -8,4 +8,17 @@ use Illuminate\Database\Eloquent\Model;
 class course_teacher extends Model
 {
     use HasFactory;
+
+
+
+    public function course(){
+        return $this -> hasMany ('App\Models\Course::class');
+
+    }
+
+    public function teachers(){
+        return $this -> belongsTo ('App\Models\Teachers::class');
+
+    }
+
 }
