@@ -4,30 +4,39 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Apprentices;
+use App\Models\Areas;
+use App\Models\Training_center;
+use App\Models\Teachers;
 
-class courses extends Model
+
+
+class Courses extends Model
 {
     use HasFactory;
 
     public function apprentices(){
-        return $this -> hasMany ('App\Models\Apprentices::class');
+        return $this->hasMany(Apprentices::class);
 
     }
 
      public function area(){
-        return $this -> belongsTo ('App\Models\Area::class');
+         return $this->belongsTo(Areas::class);
 
     }
 
-    public function training_center(){
-        return $this -> belongsTo ('App\Models\Training_center::class');
+    public function trainingCenter()
+{
+    return $this->belongsTo(Training_center::class);
+}
 
-    }
 
-    public function course_teacher(){
-        return $this -> belongsTo ('App\Models\Course_teacher::class');
 
-    }
+public function teachers()
+{
+    return $this->belongsToMany(Teachers::class, 'course_teachers', 'course_id', 'teacher_id');
+}
 
-    
+
+
 }

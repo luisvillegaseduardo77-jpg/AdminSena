@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Apprentices;
 
 class computers extends Model
 {
@@ -11,7 +12,7 @@ class computers extends Model
 
     public function apprentices()
     {
-        return $this->belongsTo(App\Models\Apprentices::class);
+        return $this->hasMany(Apprentices::class);
     }
 }
 
